@@ -161,12 +161,6 @@ struct Skeleton {
         buildStructure();
     }
 
-
-
-
-
-
-
     void computeGlobalTransformationParameters( SkeletonTransformation & transfo ) {
         std::vector< Vec3 > & articulations_transformed_position = transfo.articulations_transformed_position;
         articulations_transformed_position.resize( articulations.size() );
@@ -208,9 +202,6 @@ struct Skeleton {
         }
     }
 
-
-
-
     void computeProceduralAnim( double t , SkeletonTransformation & transfo ) {
         transfo.bone_transformations.resize( bones.size() );
         for( unsigned int bIt = 0 ; bIt < ordered_bone_indices.size() ; ++bIt ) {
@@ -232,24 +223,38 @@ struct Skeleton {
     }
 
 
+    void updateIKChain( SkeletonTransformation & transfoIK , unsigned int targetArticulation , Vec3 targetPosition , unsigned int maxIterNumber = 20 , double epsilonPrecision = 1e-6 ) {
+        if (bones.empty() || articulations.empty()) return;
 
-    void updateIKChain( SkeletonTransformation & transfoIK , unsigned int targetArticulation , Vec3 targetPosition , unsigned int maxIterNumber = 20 , double epsilonPrecision = 0.000001 ) {
-        //---------------------------------------------------//
-        //---------------------------------------------------//
-        // code to change :
+        std::vector<unsigned int> chain;
+        int currentArt = (int)targetArticulation;
+        while (currentArt >= 0) 
+        {
+            int boneIdx = articulations[currentArt].fatherBone;
+            if (boneIdx < 0) break;
+            chain.push_back((unsigned int)boneIdx);
+            currentArt = (int)bones[boneIdx].joints[0];
+        }
 
-        // You should orient the articulation towards target position: -> find R
-        // Note: you can use Mat3::
-        
-        //---------------------------------------------------//
-        //---------------------------------------------------//
-        //---------------------------------------------------//
+        for (unsigned int iter = 0; iter < maxIterNumber; ++iter) 
+        {
+            computeGlobalTransformationParameters(transfoIK);
 
-        
+            for (size_t i = 0; i < chain.size(); i++) 
+            {
+                const Vec3 currentJointPos = transfoIK.articulations_transformed_position[bones[chain[i]].joints[0]];
+                Vec3 targetArtiPos = transfoIK.articulations_transformed_position[targetArticulation];
 
+                Vec3 vecTargetArti = targetArtiPos - currentJointPos;
+                Vec3 vecDestination = targetPosition - currentJointPos;
 
+                Mat3 R = Mat3::getRotationMatrixAligning(vecTargetArti, vecDestination);
 
+                transfoIK.bone_transformations[chain[i]].localRotation =transfoIK.bone_transformations[chain[i]].localRotation * R;
 
+                computeGlobalTransformationParameters(transfoIK);
+            }
+        }
     }
 
 

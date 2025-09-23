@@ -370,7 +370,7 @@ public:
         axis.normalize();
         return getRotationMatrixFromAxisAndAngle(axis , angle);
     }
-
+ 
 
 
     // ---------- STATIC STANDARD MATRICES ---------- //

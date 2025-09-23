@@ -181,7 +181,7 @@ void key (unsigned char keyPressed, int x, int y) {
         }
         break;
     case 'm':
-        std::cout << "Switching display mode, old mode: " << displayMode << ", new mode: " << (displayMode + 1) % 3 << std::endl;
+        std::cout << "new mode: " << (displayMode + 1) % 3 << std::endl;
         displayMode = (displayMode + 1) % 3;
         if( displayMode == 2 ) {
             skeletonTransfoIK = skeletonTransfo;

@@ -39,7 +39,7 @@ void Mesh::recomputeNormals () {
     for (unsigned int i = 0; i < V.size (); i++)
         V[i].n.normalize ();
 }
-
+      
 static double distancePointToSegment(const Vec3& p, const Vec3& pos1, const Vec3& pos2) {
     Vec3 ab = pos2 - pos1;
     Vec3 ap = p - pos1;
@@ -52,9 +52,9 @@ static double distancePointToSegment(const Vec3& p, const Vec3& pos1, const Vec3
     double normCross = cross.length();
     double normAB = ab.length();
     if (normAB < 1e-8) return (p - pos1).length();
-    return normCross / normAB;
+    return normCross / normAB; 
 }
-
+ 
 void Mesh::compute_skinning_weights( Skeleton & skeleton ) {
     //---------------------------------------------------//
     //---------------------------------------------------//
@@ -68,8 +68,8 @@ void Mesh::compute_skinning_weights( Skeleton & skeleton ) {
     //---------------------------------------------------//
     //---------------------------------------------------//
     //---------------------------------------------------//
-
     
+     
     int B = skeleton.bones.size();
 
     for( unsigned int i = 0 ; i < V.size() ; ++i ) {
@@ -86,11 +86,11 @@ void Mesh::compute_skinning_weights( Skeleton & skeleton ) {
             w_sum += V[i].w[b];
         }
 
-        for( int b = 0 ; b < B ; ++b ) {
+        for( int b = 0 ; b < B ; ++b ) { 
             V[i].w[b] /= w_sum;
         }
     }
-}
+} 
 
 void Mesh::draw( int displayedBone ) const {
 
@@ -116,7 +116,7 @@ void Mesh::drawTransformedMesh( SkeletonTransformation & transfo ) const {
 
     std::vector< Vec3 > new_positions( V.size() );
     std::vector< Vec3 > new_normals( V.size() );
-
+ 
     //---------------------------------------------------//
     //---------------------------------------------------//
     // code to change :
@@ -129,7 +129,7 @@ void Mesh::drawTransformedMesh( SkeletonTransformation & transfo ) const {
 
         
         int B = transfo.bone_transformations.size();
-
+ 
         Vec3 newPos(0,0,0);
         
         for( int b = 0 ; b < B ; ++b ) {
@@ -154,7 +154,7 @@ void Mesh::drawTransformedMesh( SkeletonTransformation & transfo ) const {
         new_positions[ i ] = newPos;
         new_normals[ i ] = n;
     }
-
+ 
     //---------------------------------------------------//
     //---------------------------------------------------//
     //---------------------------------------------------//
@@ -171,7 +171,7 @@ void Mesh::drawTransformedMesh( SkeletonTransformation & transfo ) const {
             glVertex3f (p[0], p[1], p[2]);
         }
     glEnd ();
-}
+}  
 
 /*! \brief Convert HSV to RGB color space
 
@@ -209,7 +209,7 @@ Vec3 Mesh::HSVtoRGB( float fH, float fS, float fV) const {
         fB = 0;
     } else if(2 <= fHPrime && fHPrime < 3) {
         fR = 0;
-        fG = fC;
+        fG = fC; 
         fB = fX;
     } else if(3 <= fHPrime && fHPrime < 4) {
         fR = 0;
@@ -226,7 +226,7 @@ Vec3 Mesh::HSVtoRGB( float fH, float fS, float fV) const {
     } else {
         fR = 0;
         fG = 0;
-        fB = 0;
+        fB = 0; 
     }
 
     fR += fM;
@@ -234,3 +234,4 @@ Vec3 Mesh::HSVtoRGB( float fH, float fS, float fV) const {
     fB += fM;
     return Vec3(fR,fG,fB);
 }
+  
